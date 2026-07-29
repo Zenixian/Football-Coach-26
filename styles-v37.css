@@ -1,0 +1,125 @@
+/* Transfermarkt: beter leesbare typografie */
+.market-hero p {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.market-budget small,
+.market-filter-groups > div > small,
+.market-price-guide,
+.market-player-id small,
+.market-rating small,
+.market-player-data small,
+.market-tier-line small,
+.market-player-card footer > small,
+.market-injury {
+  font-size: 10px;
+}
+
+.market-budget span,
+.position-filter,
+.market-tier-line > span {
+  font-size: 11px;
+}
+
+.market-main-tabs button,
+.market-player-card footer button {
+  font-size: 11px;
+}
+
+.market-player-id h3 {
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.market-rating b {
+  font-size: 30px;
+}
+
+.market-player-data b {
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.market-tier-line strong {
+  font-size: 14px;
+}
+
+.market-player-card {
+  min-height: 350px;
+}
+
+.market-player-card footer button {
+  min-height: 42px;
+}
+
+/* Scouts: terug naar de compactere, rustigere versie */
+.scout-page-clean {
+  gap: 13px;
+}
+
+.scout-page-head {
+  padding: 18px 20px;
+  border-radius: 15px;
+  background: linear-gradient(120deg, rgba(18, 43, 76, .88), rgba(8, 23, 44, .9));
+}
+
+.scout-page-head h2 {
+  font-size: 23px;
+}
+
+.scout-section {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(7, 20, 39, .42);
+}
+
+.clean-section-head {
+  margin-bottom: 10px;
+}
+
+.clean-section-head h3 {
+  font-size: 13px;
+}
+
+.clean-active-scouts,
+.clean-scout-offers {
+  gap: 8px;
+}
+
+.clean-active-scouts article {
+  min-height: 105px !important;
+  padding: 11px !important;
+}
+
+.clean-scout-offers article {
+  min-height: 86px !important;
+  padding: 10px !important;
+}
+
+.clean-active-scouts .scout-avatar,
+.clean-scout-offers .scout-avatar {
+  width: 39px !important;
+  height: 39px !important;
+  font-size: 20px !important;
+}
+
+.clean-active-scouts .scout-odds span,
+.clean-scout-offers .scout-odds span {
+  padding: 3px 4px;
+  font-size: 7px;
+}
+
+.clean-scout-offers .hire-scout {
+  min-width: 104px !important;
+  min-height: 39px !important;
+  font-size: 10px;
+}
+
+.scout-capacity {
+  padding: 11px 13px;
+}
+
+.scout-capacity b {
+  font-size: 22px;
+}

@@ -1,0 +1,32 @@
+.scout-odds {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 9px;
+}
+
+.scout-odds span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 4px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--c) 12%, #07162b);
+  color: var(--c);
+  font-size: 7px;
+  font-weight: 900;
+}
+
+.scout-odds span i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--c) 65%, transparent);
+}
+
+.scout-offers article .scout-odds {
+  margin: 0;
+  min-width: 190px;
+}

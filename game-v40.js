@@ -1,0 +1,10 @@
+/* Reliable instant match skip */
+function skipLiveMatchV40(){let l=liveMatch;if(!l)return;if(l.finished)return finishLive();let remaining=Math.max(0,(90-l.minute)/90),myChance=expectedGoals(squadScore(),teamSquadScore(l.opponent))*remaining,awayChance=expectedGoals(teamSquadScore(l.opponent),squadScore())*remaining;l.home+=simGoals(myChance);l.away+=simGoals(awayChance);l.minute=90;l.finished=true;l.events.push(`90' De resterende wedstrijd is direct gesimuleerd.`);clearInterval(liveTimer);liveTimer=null;finishLive()}
+
+let liveMarkupV40Base=liveMarkup;liveMarkup=function(){let html=liveMarkupV40Base(),l=liveMatch,passesHome=Math.round(l.minute*3.8*(l.homePoss/50)),passesAway=Math.round(l.minute*3.8*((100-l.homePoss)/50)),cornersHome=Math.floor(l.homeShots/3),cornersAway=Math.floor(l.awayShots/3),savesHome=Math.max(0,l.awayOnTarget-l.away),savesAway=Math.max(0,l.homeOnTarget-l.home),foulsHome=Math.floor(l.minute/16)+(l.tactic==='defend'?2:0),foulsAway=Math.floor(l.minute/17);html=html.replace(/<button class="live-close"[^>]*>×<\/button>/,`<button class="live-close live-skip-v40">${l.finished?'Wedstrijd afsluiten':'⏭ Skip wedstrijd'}</button>`);let extra=`<div class="advanced-live-stats"><div><small>Passes</small><b>${passesHome}</b><span>${passesAway}</span></div><div><small>Corners</small><b>${cornersHome}</b><span>${cornersAway}</span></div><div><small>Reddingen</small><b>${savesHome}</b><span>${savesAway}</span></div><div><small>Overtredingen</small><b>${foulsHome}</b><span>${foulsAway}</span></div></div>`;return html.replace('<div class="energy-duel">',extra+'<div class="energy-duel">')}
+
+let bindLiveV40Base=bindLive;bindLive=function(){bindLiveV40Base();let skip=$('.live-skip-v40');if(skip){skip.disabled=false;skip.onclick=skipLiveMatchV40}}
+
+let bindV40Base=bind;bind=function(){bindV40Base();let skip=$('#skip-match');if(skip){skip.disabled=false;skip.onclick=()=>skipNextMatch()}}
+
+Object.assign(EN,{'Skip wedstrijd':'Skip Match','Wedstrijd afsluiten':'Close Match','Passes':'Passes','Corners':'Corners','Reddingen':'Saves','Overtredingen':'Fouls'});

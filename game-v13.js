@@ -1,0 +1,10 @@
+/* Football Coach 26 — transferfilter op spelerstier */
+let transferTier='ALL';
+
+transfers=function(){let market=state.players.filter(p=>p.teamId!=='me'&&p.listed),own=state.players.filter(p=>p.teamId==='me');if(market.length<25)refreshMarket(false);let source=transferTab==='buy'?state.players.filter(p=>p.teamId!=='me'&&p.listed):own;if(transferPosition!=='ALL')source=source.filter(p=>p.pos===transferPosition);if(transferTier!=='ALL')source=source.filter(p=>(p.tier||'standard')===transferTier);if(transferTab==='sell'){let order={Reserve:0,Bank:1,Basis:2};source.sort((a,b)=>order[statusOf(a)]-order[statusOf(b)]||b.rating-a.rating)}else source.sort((a,b)=>b.rating-a.rating);let tiers=[['ALL','Alle tiers','#91a2bd'],['standard','Basis','#91a2bd'],['green','Groen','#38d981'],['blue','Blauw','#35a7ff'],['purple','Paars','#a978ff'],['orange','Oranje-geel','#ffb43b'],['red','Rood','#ff5964']];return shell(`<section class="card full"><div class="transfer-head"><div class="subnav"><button class="transfer-tab ${transferTab==='buy'?'active':''}" data-tab="buy">Spelers kopen</button><button class="transfer-tab ${transferTab==='sell'?'active':''}" data-tab="sell">Mijn spelers verkopen</button></div><div class="transfer-filters"><div class="position-filters">${['ALL','G','V','M','A'].map(p=>`<button class="position-filter ${transferPosition===p?'active':''}" data-pos="${p}">${p==='ALL'?'Alle posities':p}</button>`).join('')}</div><div class="tier-filters">${tiers.map(t=>`<button class="tier-filter ${transferTier===t[0]?'active':''}" style="--tier:${t[2]}" data-tier="${t[0]}">${t[1]}</button>`).join('')}</div></div></div><div class="notice">${source.length} spelers gevonden · De naamkleur toont de spelerstier · Clubkas ${fmt(state.me.cash)}</div>${playerTable(source,transferTab)}</section>`,'Transfers')}
+
+let bindV13Base=bind;
+bind=function(){bindV13Base();document.querySelectorAll('.tier-filter').forEach(b=>b.onclick=()=>{transferTier=b.dataset.tier;render()})}
+
+Object.assign(EN,{'Alle tiers':'All Tiers','Groen':'Green','Blauw':'Blue','Paars':'Purple','Oranje-geel':'Orange-yellow','Rood':'Red','spelers gevonden':'players found'});
+render();

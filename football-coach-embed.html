@@ -1,0 +1,319 @@
+<meta charset="utf-8">
+<!-- Football Coach 26 — standalone publisher page embed -->
+<style>
+  .fc26-page, .fc26-page * { box-sizing: border-box; }
+  .fc26-page {
+    --ink:#0b1d36; --muted:#66758a; --line:#dfe8f1; --blue:#187bd1;
+    --sky:#eaf7ff; --lime:#b5ef3f; --navy:#071b38;
+    margin:0; color:var(--ink); background:#fff;
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    line-height:1.5; overflow:hidden;
+  }
+  .fc26-wrap { width:min(1180px,calc(100% - 40px)); margin-inline:auto; }
+  .fc26-kicker {
+    display:inline-flex; align-items:center; gap:8px; margin:0 0 14px;
+    color:#1872bd; font-size:12px; font-weight:900; letter-spacing:.13em; text-transform:uppercase;
+  }
+  .fc26-kicker::before { content:""; width:24px; height:3px; border-radius:9px; background:var(--lime); }
+  .fc26-page h1,.fc26-page h2,.fc26-page h3,.fc26-page p { margin-top:0; }
+  .fc26-page h1 { margin-bottom:22px; font-size:clamp(44px,7vw,82px); line-height:.96; letter-spacing:-.06em; }
+  .fc26-page h2 { margin-bottom:14px; font-size:clamp(31px,4vw,52px); line-height:1; letter-spacing:-.045em; }
+  .fc26-page h3 { margin-bottom:8px; font-size:20px; letter-spacing:-.025em; }
+  .fc26-lead { max-width:640px; color:var(--muted); font-size:clamp(17px,2vw,20px); }
+
+  .fc26-hero { position:relative; padding:72px 0 56px; background:linear-gradient(180deg,#fff 0%,#f4fbff 100%); }
+  .fc26-hero::after {
+    content:""; position:absolute; right:-130px; top:-180px; width:560px; height:560px;
+    border:100px solid rgba(83,190,244,.11); border-radius:50%; pointer-events:none;
+  }
+  .fc26-hero-grid { position:relative; z-index:1; display:grid; grid-template-columns:.92fr 1.08fr; gap:68px; align-items:center; }
+  .fc26-brand { display:flex; align-items:center; gap:15px; margin-bottom:38px; }
+  .fc26-app-icon {
+    width:76px; height:76px; display:block; border-radius:19px; object-fit:cover;
+    box-shadow:0 12px 30px rgba(16,91,150,.22),0 0 0 5px #fff,0 0 0 6px #dcecf8;
+  }
+  .fc26-brand strong { display:block; font-size:21px; letter-spacing:-.02em; }
+  .fc26-brand span { color:var(--muted); font-size:13px; font-weight:700; }
+  .fc26-status {
+    display:inline-flex; align-items:center; gap:9px; margin-top:9px; padding:10px 15px;
+    color:#30520a; background:#effbd4; border:1px solid #d4ee9a; border-radius:999px;
+    font-size:13px; font-weight:900;
+  }
+  .fc26-status i { width:8px; height:8px; background:#79b816; border-radius:50%; box-shadow:0 0 0 4px #dcf4ae; }
+  .fc26-hero-art { position:relative; min-width:0; padding:26px; }
+  .fc26-hero-art::before {
+    content:""; position:absolute; inset:4% 0 0 9%; border-radius:38px;
+    background:linear-gradient(145deg,#c4f264,#53c4f0); transform:rotate(4deg);
+  }
+  .fc26-hero-art img {
+    position:relative; width:100%; display:block; aspect-ratio:16/10; object-fit:cover; object-position:left top;
+    border:8px solid #fff; border-radius:28px; box-shadow:0 28px 70px rgba(9,49,92,.25);
+  }
+  .fc26-float-icon {
+    position:absolute; z-index:2; width:72px; height:72px; display:grid; place-items:center;
+    background:#fff; border:1px solid #dceaf4; border-radius:22px;
+    box-shadow:0 16px 36px rgba(20,78,128,.19); font-size:34px;
+  }
+  .fc26-float-icon.one { right:0; top:0; transform:rotate(7deg); }
+  .fc26-float-icon.two { left:0; bottom:0; transform:rotate(-7deg); }
+
+  .fc26-features { padding:86px 0; background:#fff; }
+  .fc26-section-head { max-width:700px; margin-bottom:34px; }
+  .fc26-feature-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; }
+  .fc26-feature {
+    min-height:215px; padding:25px; background:#fff; border:1px solid var(--line); border-radius:22px;
+    box-shadow:0 12px 32px rgba(30,80,125,.07); transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .fc26-feature:hover { transform:translateY(-5px); box-shadow:0 20px 42px rgba(30,80,125,.12); }
+  .fc26-feature-icon {
+    width:57px; height:57px; display:grid; place-items:center; margin-bottom:23px;
+    border-radius:17px; background:linear-gradient(145deg,#f0faff,#dff3ff);
+    border:1px solid #cce8f7; box-shadow:0 7px 0 #c7e7f6; font-size:27px;
+  }
+  .fc26-feature p { margin-bottom:0; color:var(--muted); font-size:14px; }
+
+  .fc26-gallery-section { padding:88px 0; background:#f5f8fb; border-block:1px solid #e6edf4; }
+  .fc26-gallery {
+    overflow:hidden; background:var(--navy); border-radius:30px; box-shadow:0 30px 72px rgba(6,27,56,.2);
+  }
+  .fc26-gallery-stage { position:relative; min-height:300px; background:#07162f; }
+  .fc26-gallery-stage img {
+    width:100%; display:block; aspect-ratio:16/9; object-fit:cover; object-position:top left;
+    transition:opacity .22s ease;
+  }
+  .fc26-gallery-stage.is-changing img { opacity:.25; }
+  .fc26-gallery-arrow {
+    position:absolute; top:50%; width:48px; height:48px; display:grid; place-items:center;
+    color:#fff; background:rgba(5,22,48,.78); border:1px solid rgba(255,255,255,.32);
+    border-radius:50%; cursor:pointer; transform:translateY(-50%); backdrop-filter:blur(8px);
+    font-size:22px; transition:background .18s ease,transform .18s ease;
+  }
+  .fc26-gallery-arrow:hover { background:var(--blue); transform:translateY(-50%) scale(1.06); }
+  .fc26-gallery-arrow:focus-visible,.fc26-thumb:focus-visible { outline:3px solid var(--lime); outline-offset:3px; }
+  .fc26-gallery-arrow.prev { left:18px; } .fc26-gallery-arrow.next { right:18px; }
+  .fc26-gallery-info {
+    display:grid; grid-template-columns:1fr auto; gap:25px; align-items:center; padding:22px 26px;
+    color:#fff; background:linear-gradient(90deg,#071b38,#103b68);
+  }
+  .fc26-gallery-info h3 { margin:0 0 4px; }
+  .fc26-gallery-info p { margin:0; color:#adc4db; font-size:14px; }
+  .fc26-dots { display:flex; gap:8px; }
+  .fc26-dot { width:8px; height:8px; padding:0; border:0; border-radius:50%; background:#59728e; cursor:pointer; }
+  .fc26-dot.active { width:25px; border-radius:8px; background:var(--lime); }
+  .fc26-thumbs { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px; }
+  .fc26-thumb {
+    padding:7px; background:#fff; border:2px solid transparent; border-radius:15px; cursor:pointer;
+    box-shadow:0 8px 20px rgba(28,74,116,.08);
+  }
+  .fc26-thumb.active { border-color:var(--blue); }
+  .fc26-thumb img { width:100%; display:block; aspect-ratio:16/9; object-fit:cover; object-position:top left; border-radius:9px; }
+  .fc26-thumb span { display:block; padding:8px 5px 3px; color:#425269; font-size:12px; font-weight:800; }
+
+  .fc26-packs { padding:94px 0; background:#fff; }
+  .fc26-pack-intro { display:grid; grid-template-columns:.75fr 1.25fr; gap:60px; align-items:end; margin-bottom:38px; }
+  .fc26-pack-intro .fc26-lead { margin-bottom:0; }
+  .fc26-pack-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .fc26-pack {
+    position:relative; overflow:hidden; padding:20px 16px 18px; text-align:center;
+    border:1px solid var(--line); border-radius:24px; background:linear-gradient(180deg,#fff,#f6f9fc);
+    transition:transform .2s ease;
+  }
+  .fc26-pack:hover { transform:translateY(-7px); }
+  .fc26-pack::before { content:""; position:absolute; inset:0 0 auto; height:6px; background:var(--pack); }
+  .fc26-pack img { width:100%; display:block; aspect-ratio:1/1; object-fit:contain; filter:drop-shadow(0 16px 13px rgba(10,35,67,.18)); }
+  .fc26-pack b { display:block; font-size:17px; }
+  .fc26-pack small { color:var(--muted); font-weight:700; }
+
+  .fc26-coming { padding:70px 0 84px; background:#fff; }
+  .fc26-coming-card {
+    position:relative; overflow:hidden; display:grid; grid-template-columns:auto 1fr auto; gap:25px; align-items:center;
+    padding:34px; color:#fff; border-radius:28px; background:linear-gradient(135deg,#082244,#11548b);
+  }
+  .fc26-coming-card::after { content:"26"; position:absolute; right:18%; top:-56px; color:rgba(255,255,255,.06); font-size:180px; font-weight:950; }
+  .fc26-coming-card img { width:86px; height:86px; border-radius:22px; border:3px solid #fff; box-shadow:0 12px 25px rgba(0,0,0,.22); }
+  .fc26-coming-card h2 { margin:0 0 6px; font-size:clamp(26px,4vw,42px); }
+  .fc26-coming-card p { margin:0; color:#bdd5e8; }
+  .fc26-coming-label {
+    position:relative; z-index:1; padding:12px 17px; color:#193700; background:var(--lime);
+    border-radius:999px; font-size:13px; font-weight:950; white-space:nowrap;
+  }
+
+  @media (max-width:900px) {
+    .fc26-hero-grid,.fc26-pack-intro { grid-template-columns:1fr; gap:34px; }
+    .fc26-feature-grid,.fc26-pack-grid { grid-template-columns:repeat(2,1fr); }
+    .fc26-hero { padding-top:48px; }
+  }
+  @media (max-width:620px) {
+    .fc26-wrap { width:min(100% - 24px,1180px); }
+    .fc26-hero,.fc26-features,.fc26-gallery-section,.fc26-packs { padding-block:58px; }
+    .fc26-feature-grid,.fc26-pack-grid { grid-template-columns:1fr 1fr; gap:10px; }
+    .fc26-feature { min-height:0; padding:18px; }
+    .fc26-feature-icon { margin-bottom:16px; }
+    .fc26-hero-art { padding:13px; }
+    .fc26-float-icon { width:54px; height:54px; border-radius:16px; font-size:25px; }
+    .fc26-thumbs { display:flex; overflow-x:auto; padding-bottom:7px; scroll-snap-type:x mandatory; }
+    .fc26-thumb { min-width:155px; scroll-snap-align:start; }
+    .fc26-gallery-info { grid-template-columns:1fr; padding:18px; }
+    .fc26-gallery-arrow { width:42px; height:42px; }
+    .fc26-coming-card { grid-template-columns:auto 1fr; padding:24px; }
+    .fc26-coming-label { grid-column:1/-1; width:max-content; }
+    .fc26-pack { padding-inline:8px; }
+  }
+  @media (max-width:420px) {
+    .fc26-feature-grid { grid-template-columns:1fr; }
+    .fc26-brand { margin-bottom:28px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .fc26-feature,.fc26-pack,.fc26-gallery-stage img,.fc26-gallery-arrow { transition:none; }
+  }
+</style>
+
+<main class="fc26-page" id="fc26-game-page">
+  <section class="fc26-hero">
+    <div class="fc26-wrap fc26-hero-grid">
+      <div>
+        <div class="fc26-brand">
+          <img class="fc26-app-icon" src="assets/promo/app-icon.png" alt="Football Coach 26 app icon" width="152" height="152">
+          <div><strong>Football Coach 26</strong><span>Football management game</span></div>
+        </div>
+        <p class="fc26-kicker">Build. Coach. Conquer.</p>
+        <h1>Your club.<br>Your legacy.</h1>
+        <p class="fc26-lead">Create a football club from the ground up. Build your squad, master your tactics, collect standout players and lead your team to the top.</p>
+        <span class="fc26-status"><i></i> In development · Coming soon</span>
+      </div>
+      <div class="fc26-hero-art" aria-label="Football Coach 26 game preview">
+        <span class="fc26-float-icon one" aria-hidden="true">🏆</span>
+        <span class="fc26-float-icon two" aria-hidden="true">⚽</span>
+        <img src="assets/promo/screen-overview.png" alt="Football Coach 26 club overview in English">
+      </div>
+    </div>
+  </section>
+
+  <section class="fc26-features">
+    <div class="fc26-wrap">
+      <div class="fc26-section-head">
+        <p class="fc26-kicker">Take control</p>
+        <h2>Every decision shapes your club</h2>
+        <p class="fc26-lead">A focused football management experience with collectible players, tactical depth and long-term club progression.</p>
+      </div>
+      <div class="fc26-feature-grid">
+        <article class="fc26-feature"><span class="fc26-feature-icon">🧠</span><h3>Master tactics</h3><p>Build your formation, balance chemistry and put every player in the right role.</p></article>
+        <article class="fc26-feature"><span class="fc26-feature-icon">🃏</span><h3>Collect players</h3><p>Discover distinctive cartoon-style player cards across five colourful tiers.</p></article>
+        <article class="fc26-feature"><span class="fc26-feature-icon">🏟️</span><h3>Grow your club</h3><p>Improve your stadium, unlock sponsors and raise your club level season after season.</p></article>
+        <article class="fc26-feature"><span class="fc26-feature-icon">📈</span><h3>Rule the league</h3><p>Manage form, fatigue and transfers as you chase trophies and lasting rivalries.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fc26-gallery-section">
+    <div class="fc26-wrap">
+      <div class="fc26-section-head">
+        <p class="fc26-kicker">Inside the game</p>
+        <h2>Explore Football Coach 26</h2>
+        <p class="fc26-lead">Browse the club dashboard, player market, tactical lineup and four unique player packs.</p>
+      </div>
+      <div class="fc26-gallery" aria-roledescription="carousel" aria-label="Football Coach 26 screenshots">
+        <div class="fc26-gallery-stage">
+          <img id="fc26-gallery-image" src="assets/promo/screen-overview.png" alt="Club overview screenshot">
+          <button class="fc26-gallery-arrow prev" type="button" aria-label="Previous screenshot">‹</button>
+          <button class="fc26-gallery-arrow next" type="button" aria-label="Next screenshot">›</button>
+        </div>
+        <div class="fc26-gallery-info" aria-live="polite">
+          <div><h3 id="fc26-gallery-title">Run your club</h3><p id="fc26-gallery-copy">Track your next match, club level, finances and latest results in one clear overview.</p></div>
+          <div class="fc26-dots" aria-label="Choose screenshot"></div>
+        </div>
+      </div>
+      <div class="fc26-thumbs" aria-label="Screenshot thumbnails">
+        <button class="fc26-thumb active" type="button" data-slide="0"><img src="assets/promo/screen-overview.png" alt=""><span>Club overview</span></button>
+        <button class="fc26-thumb" type="button" data-slide="1"><img src="assets/promo/screen-cards.png" alt=""><span>Player cards</span></button>
+        <button class="fc26-thumb" type="button" data-slide="2"><img src="assets/promo/screen-tactics.png" alt=""><span>Squad & tactics</span></button>
+        <button class="fc26-thumb" type="button" data-slide="3"><img src="assets/promo/screen-packs.png" alt=""><span>Player packs</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="fc26-packs">
+    <div class="fc26-wrap">
+      <div class="fc26-pack-intro">
+        <div><p class="fc26-kicker">Four unique packs</p><h2>Open. Collect. Improve.</h2></div>
+        <p class="fc26-lead">Save unopened packs in your inventory, open them when you choose and strengthen your squad with new player cards.</p>
+      </div>
+      <div class="fc26-pack-grid">
+        <article class="fc26-pack" style="--pack:#c7d3df"><img src="assets/promo/pack-starter.png" alt="Starter player pack"><b>Starter Pack</b><small>Build your foundation</small></article>
+        <article class="fc26-pack" style="--pack:#3fd69a"><img src="assets/promo/pack-pro.png" alt="Pro player pack"><b>Pro Pack</b><small>Step up your squad</small></article>
+        <article class="fc26-pack" style="--pack:#9d78f5"><img src="assets/promo/pack-elite.png" alt="Elite player pack"><b>Elite Pack</b><small>Find premium talent</small></article>
+        <article class="fc26-pack" style="--pack:#ff9e37"><img src="assets/promo/pack-legend.png" alt="Legend player pack"><b>Legend Pack</b><small>Chase the rarest stars</small></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="fc26-coming">
+    <div class="fc26-wrap">
+      <div class="fc26-coming-card">
+        <img src="assets/promo/app-icon.png" alt="" width="172" height="172">
+        <div><h2>The touchline is waiting.</h2><p>Football Coach 26 is currently in development.</p></div>
+        <span class="fc26-coming-label">Coming soon</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  (() => {
+    const root = document.getElementById("fc26-game-page");
+    if (!root) return;
+    const slides = [
+      { src:"assets/promo/screen-overview.png", alt:"Club overview screenshot", title:"Run your club", copy:"Track your next match, club level, finances and latest results in one clear overview." },
+      { src:"assets/promo/screen-cards.png", alt:"Collectible player cards screenshot", title:"Build a star squad", copy:"Scout a fixed transfer market and compare colourful collectible cards across every position." },
+      { src:"assets/promo/screen-tactics.png", alt:"Squad and tactics screenshot", title:"Shape your match plan", copy:"Set your formation, manage chemistry and create a balanced starting eleven." },
+      { src:"assets/promo/screen-packs.png", alt:"Player pack shop screenshot", title:"Discover four pack styles", copy:"Choose Starter, Pro, Elite or Legend packs, then save them in your inventory for later." }
+    ];
+    const stage = root.querySelector(".fc26-gallery-stage");
+    const image = root.querySelector("#fc26-gallery-image");
+    const title = root.querySelector("#fc26-gallery-title");
+    const copy = root.querySelector("#fc26-gallery-copy");
+    const dots = root.querySelector(".fc26-dots");
+    const thumbs = [...root.querySelectorAll(".fc26-thumb")];
+    let current = 0;
+    let timer;
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "fc26-dot" + (index === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Show screenshot ${index + 1}`);
+      dot.addEventListener("click", () => show(index, true));
+      dots.appendChild(dot);
+    });
+
+    function show(index, restart) {
+      current = (index + slides.length) % slides.length;
+      const slide = slides[current];
+      stage.classList.add("is-changing");
+      window.setTimeout(() => {
+        image.src = slide.src; image.alt = slide.alt;
+        title.textContent = slide.title; copy.textContent = slide.copy;
+        thumbs.forEach((item, i) => item.classList.toggle("active", i === current));
+        [...dots.children].forEach((item, i) => item.classList.toggle("active", i === current));
+        stage.classList.remove("is-changing");
+      }, 120);
+      if (restart) start();
+    }
+    function start() {
+      window.clearInterval(timer);
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        timer = window.setInterval(() => show(current + 1, false), 5500);
+      }
+    }
+    root.querySelector(".prev").addEventListener("click", () => show(current - 1, true));
+    root.querySelector(".next").addEventListener("click", () => show(current + 1, true));
+    thumbs.forEach((thumb, index) => thumb.addEventListener("click", () => show(index, true)));
+    root.querySelector(".fc26-gallery").addEventListener("mouseenter", () => window.clearInterval(timer));
+    root.querySelector(".fc26-gallery").addEventListener("mouseleave", start);
+    root.querySelector(".fc26-gallery").addEventListener("keydown", event => {
+      if (event.key === "ArrowLeft") show(current - 1, true);
+      if (event.key === "ArrowRight") show(current + 1, true);
+    });
+    start();
+  })();
+</script>

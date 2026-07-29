@@ -1,0 +1,77 @@
+/* V48 — cleaner navigation, richer tier cards and a compact illustrated tactics screen */
+.sidebar .nav button {
+  grid-template-columns: 1fr !important;
+  justify-items: start !important;
+  padding-left: 18px !important;
+}
+.sidebar .nav button > :first-child:not(:last-child) { display: none !important; }
+.sidebar .nav button span { font-size: 13px !important; letter-spacing: .01em; }
+
+.recent-form-summary-v42,
+.competition-standings .form-strip-v42 { display: none !important; }
+.competition-clean-v48 .team-form-cell-v42 { min-width: 260px; }
+.league-head-v48 { padding: 4px 0 14px; }
+
+.tactics-art-v41 {
+  min-height: 78px !important;
+  padding: 14px 20px !important;
+  margin-bottom: 12px !important;
+  background-image:
+    linear-gradient(100deg, rgba(3,20,49,.96), rgba(10,54,96,.58)),
+    url('assets/art-v45/football-world.png') !important;
+  background-position: center 57% !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.16), 0 9px 24px rgba(0,0,0,.25) !important;
+}
+.tactics-art-v41 h2 { font-size: 22px !important; margin: 2px 0 !important; }
+.tactics-art-v41 p { font-size: 11px !important; }
+.tactics-card > .subnav { margin-bottom: 10px !important; }
+
+.premium-pitch {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(255,255,255,.13), transparent 45%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.045) 0 14.28%, rgba(0,0,0,.03) 14.28% 28.56%),
+    linear-gradient(155deg, #30a66d, #178153 55%, #0b613f) !important;
+  border: 6px solid #d7f6ff !important;
+  box-shadow: inset 0 0 70px rgba(1,35,28,.35), 0 0 0 3px #218fff, 0 16px 0 #063b65, 0 28px 45px rgba(0,0,0,.38) !important;
+}
+.premium-pitch:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 49.7%, rgba(224,250,255,.75) 49.7% 50.3%, transparent 50.3%),
+    radial-gradient(circle at center, transparent 0 13.5%, rgba(224,250,255,.78) 13.7% 14.2%, transparent 14.4%);
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.28));
+}
+
+.collect-card-v46 {
+  background:
+    radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--tier), white 13%) 0, transparent 37%),
+    linear-gradient(145deg, color-mix(in srgb, var(--tier), #173c73 55%), #092b62 48%, color-mix(in srgb, var(--tier), #031431 76%)) !important;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--tier), transparent 54%));
+}
+.collect-card-v46:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .28;
+  background:
+    linear-gradient(115deg, transparent 25%, rgba(255,255,255,.25) 26%, transparent 28%),
+    repeating-radial-gradient(circle at 50% 38%, transparent 0 18px, color-mix(in srgb, var(--tier), transparent 74%) 19px 20px);
+}
+.collect-card-v46.tier-standard { --tier-surface: #eef5ff; }
+.collect-card-v46.tier-green { --tier-surface: #38d981; }
+.collect-card-v46.tier-purple { --tier-surface: #a978ff; }
+.collect-card-v46.tier-orange { --tier-surface: #ffb43b; }
+.collect-card-v46.tier-red { --tier-surface: #ff5964; }
+.transfer-collectible-v46 {
+  background:
+    radial-gradient(circle at 50% 5%, color-mix(in srgb, var(--tier), transparent 78%), transparent 42%),
+    linear-gradient(155deg, color-mix(in srgb, var(--tier), #123a70 82%), #09234b 58%, #06172f) !important;
+  border-color: color-mix(in srgb, var(--tier), #2b82c9 42%) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.09), 0 12px 28px rgba(0,0,0,.28), 0 0 22px color-mix(in srgb, var(--tier), transparent 83%);
+}

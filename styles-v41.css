@@ -1,0 +1,244 @@
+/* Create club artwork and guide */
+.setup {
+  background: #061326;
+}
+
+.setup-left,
+.setup-right {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.setup-left::before,
+.setup-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url('assets/menu-art/create-club.png') center / cover no-repeat;
+}
+
+.setup-left::before {
+  opacity: .12;
+  filter: blur(1px);
+  transform: scaleX(-1);
+}
+
+.setup-right::before {
+  opacity: .72;
+}
+
+.setup-left::after,
+.setup-right::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(6,19,38,.97), rgba(6,19,38,.75));
+}
+
+.setup-right::after {
+  background: linear-gradient(180deg, rgba(6,19,38,.22), rgba(6,19,38,.9));
+}
+
+.setup-preview-v41 {
+  position: absolute;
+  top: 8%;
+  right: 7%;
+  padding: 13px 18px;
+  border: 1px solid rgba(201,244,55,.26);
+  border-radius: 13px;
+  background: rgba(4,15,31,.58);
+  backdrop-filter: blur(12px);
+}
+
+.setup-guide-v41 {
+  position: absolute;
+  right: 7%;
+  bottom: 7%;
+  width: min(470px, 86%);
+  padding: 22px;
+  border: 1px solid rgba(53,217,221,.22);
+  border-radius: 18px;
+  background: rgba(6,19,38,.8);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+}
+
+.setup-guide-v41 h2 {
+  margin: 5px 0 15px;
+  font-size: 22px;
+}
+
+.setup-guide-v41 > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.setup-guide-v41 article {
+  display: flex;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid rgba(133,164,205,.12);
+  border-radius: 10px;
+  background: rgba(8,27,50,.72);
+}
+
+.setup-guide-v41 article > b {
+  color: var(--lime);
+  font-size: 10px;
+}
+
+.setup-guide-v41 strong,
+.setup-guide-v41 small {
+  display: block;
+}
+
+.setup-guide-v41 strong {
+  font-size: 10px;
+}
+
+.setup-guide-v41 small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 8px;
+  line-height: 1.35;
+}
+
+.setup-guide-v41 > p {
+  margin: 13px 0 0;
+  color: var(--cyan);
+  font-size: 8px;
+}
+
+/* Premium tier player cards */
+.market-player-card {
+  isolation: isolate;
+  overflow: hidden;
+  border-width: 1px;
+  transform-style: preserve-3d;
+}
+
+.market-player-card::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 180px;
+  height: 180px;
+  right: -75px;
+  top: -75px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb,var(--tier) 34%,transparent), transparent 68%);
+  transition: transform .45s ease, opacity .3s ease;
+}
+
+.market-player-card:hover::after {
+  transform: scale(1.35);
+}
+
+.market-player-card.tier-green {
+  background: linear-gradient(155deg, rgba(22,86,69,.66), #081a2e 58%);
+}
+
+.market-player-card.tier-purple {
+  background: linear-gradient(155deg, rgba(83,52,135,.72), #09182e 58%);
+  box-shadow: inset 0 0 28px rgba(169,120,255,.08);
+}
+
+.market-player-card.tier-orange {
+  background: linear-gradient(155deg, rgba(125,79,24,.76), #101a2b 58%);
+  box-shadow: inset 0 0 32px rgba(255,180,59,.1);
+}
+
+.market-player-card.tier-red {
+  background: linear-gradient(155deg, rgba(126,44,60,.8), #11182a 58%);
+  box-shadow: 0 0 28px rgba(255,89,100,.11), inset 0 0 34px rgba(255,89,100,.1);
+}
+
+.market-player-card.tier-purple::before,
+.market-player-card.tier-orange::before,
+.market-player-card.tier-red::before {
+  height: 3px;
+  animation: tierShimmer 2.8s ease-in-out infinite;
+}
+
+.market-player-card.tier-red .market-rating b,
+.market-player-card.tier-orange .market-rating b {
+  text-shadow: 0 0 16px var(--tier);
+}
+
+.market-player-card:hover {
+  transform: translateY(-7px) perspective(700px) rotateX(1.5deg);
+}
+
+@keyframes tierShimmer {
+  0%,100% { opacity: .45; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.7); }
+}
+
+/* Tactics artwork */
+.tactics-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.tactics-art-v41 {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 155px;
+  margin: -20px -20px 14px;
+  padding: 24px;
+  overflow: hidden;
+  background: url('assets/menu-art/tactics-room.png') center right / cover no-repeat;
+}
+
+.tactics-art-v41::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(7,18,37,.98), rgba(7,18,37,.76) 52%, rgba(7,18,37,.12));
+}
+
+.tactics-art-v41 h2 {
+  margin: 4px 0;
+  font-size: 24px;
+}
+
+.tactics-art-v41 p {
+  max-width: 530px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.tactics-art-v41 > span {
+  align-self: flex-start;
+  padding: 6px 9px;
+  border: 1px solid rgba(53,217,221,.28);
+  border-radius: 8px;
+  background: rgba(6,19,38,.55);
+  color: var(--cyan);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .8px;
+}
+
+@media (max-width: 800px) {
+  .setup {
+    grid-template-columns: 1fr;
+  }
+
+  .setup-right {
+    min-height: 620px;
+  }
+
+  .setup-guide-v41 > div {
+    grid-template-columns: 1fr;
+  }
+}

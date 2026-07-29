@@ -1,0 +1,20 @@
+/* Football Coach 26 — iedere scout 3 spelers, tier bepaalt kwaliteitskans */
+SCOUT_TIERS.forEach(t=>t.capacity=3);
+const SCOUT_PLAYER_WEIGHTS={
+ standard:[78,17,4,0.8,0.18,0.02],green:[64,25,8.5,2,0.45,0.05],blue:[51,29,15,4,0.85,0.15],purple:[40,30,21,7.5,1.3,0.2],orange:[32,29,25,11,2.7,0.3],red:[27,27,27,15,3.6,0.4]
+};
+const SCOUT_PLAYER_TIER_IDS=['standard','green','blue','purple','orange','red'];
+function rollProspectTier(scoutId){let weights=SCOUT_PLAYER_WEIGHTS[scoutId]||SCOUT_PLAYER_WEIGHTS.standard,total=weights.reduce((a,b)=>a+b,0),roll=Math.random()*total;for(let i=0;i<weights.length;i++){roll-=weights[i];if(roll<=0)return SCOUT_PLAYER_TIER_IDS[i]}return'standard'}
+scoutCapacity=function(){return state.youthScouts.length*3}
+
+let makeProspectV24Base=makeProspect;makeProspect=function(scoutId='standard'){let p=makeProspectV24Base();p.tier=rollProspectTier(scoutId);let cap=playerTier(p).max;p.rating=Math.min(cap,p.rating);p.potential=Math.min(cap,Math.max(p.rating+5,p.potential));p.value=playerValue(p);p.youthFee=Math.max(50000,Math.round(playerValue(p)*.18/10000)*10000);return p}
+runYouthWeek=function(){let spaces=Math.max(0,30-state.scoutedYouth.length);for(let scout of state.youthScouts){for(let i=0;i<3&&spaces>0;i++,spaces--)makeProspect(scout.tier)}state.academy.map(id=>state.players.find(p=>p.id===id)).filter(Boolean).forEach(p=>{p.academyWeeks++;let gain=5+Math.floor(fLevel('academyFacility')/8)+Math.floor(fLevel('trainingGround')/15);p.academyGrowth+=gain;if(p.academyGrowth>=100&&p.rating<p.potential){p.academyGrowth-=100;p.rating=Math.min(p.potential,playerTier(p).max,p.rating+1);addNews(`${p.name} groeit naar rating ${p.rating} in de Youth Academy.`,'player')}})}
+
+function scoutOddsMarkup(tier){let w=SCOUT_PLAYER_WEIGHTS[tier]||SCOUT_PLAYER_WEIGHTS.standard,colors=['#8b98aa','#38d981','#35a7ff','#a978ff','#ffb43b','#ff5964'];return `<div class="scout-odds scout-odds-only">${w.map((chance,i)=>`<span style="--c:${colors[i]}"><i></i>${chance}%</span>`).join('')}</div>`}
+let scoutingPanelV24Base=scoutingPanel;scoutingPanel=function(){let html=scoutingPanelV24Base();html=html.replace('Scouttiers bepalen hoeveel spelers iedere week worden ontdekt.','Iedere scout ontdekt precies 3 spelers per week. Hoe hoger de scouttier, hoe groter de kans op een speler uit een hoge tier.').replace(`Totale capaciteit: ${scoutCapacity()} spelers per week.`,`Totale capaciteit: ${scoutCapacity()} spelers per week. Oranje-geel en rood blijven extreem zeldzaam.`);(state.scoutOffers||[]).forEach(s=>{let marker=`<strong>${fmt(s.cost)}</strong><button class="primary hire-scout" data-id="${s.id}">`;html=html.replace(marker,`${scoutOddsMarkup(s.tier)}<strong>${fmt(s.cost)}</strong><button class="primary hire-scout" data-id="${s.id}">`)});return html}
+
+function addFireScoutButtons(){document.querySelectorAll('.youth-scout-grid article').forEach((card,i)=>{let scout=state.youthScouts[i];if(!scout||card.querySelector('.fire-scout'))return;card.insertAdjacentHTML('beforeend',scoutOddsMarkup(scout.tier));let b=document.createElement('button');b.className='danger fire-scout';b.dataset.id=scout.id;b.textContent=state.language==='en'?'Dismiss':'Ontslaan';card.appendChild(b)})}
+let bindV24Base=bind;bind=function(){bindV24Base();addFireScoutButtons();document.querySelectorAll('.fire-scout').forEach(b=>b.onclick=()=>{let scout=state.youthScouts.find(s=>s.id===b.dataset.id);if(!scout)return;if(confirm(`${scout.name} ontslaan?`)){state.youthScouts=state.youthScouts.filter(s=>s.id!==scout.id);save();render();toast(`${scout.name} is ontslagen`)}})}
+
+Object.assign(EN,{'Iedere scout ontdekt precies 3 spelers per week. De tier verhoogt alleen de kans op betere spelerstiers.':'Every scout discovers exactly three players per week. Tier only increases the chance of better player tiers.','Oranje-geel en rood blijven extreem zeldzaam.':'Orange-yellow and red remain extremely rare.','Ontslaan':'Dismiss','is ontslagen':'has been dismissed','ontdekt precies':'discovers exactly','spelers per week':'players per week'});
+render();

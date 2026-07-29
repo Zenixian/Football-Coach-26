@@ -1,0 +1,1 @@
+.youth-scout-grid article{position:relative}.fire-scout{margin-top:12px;padding:7px 10px;font-size:10px}.youth-scout-grid article:before{content:'3 / WEEK';position:absolute;right:9px;top:8px;color:var(--tier);font-size:8px;font-weight:900;letter-spacing:.7px}.youth-scout-grid article>span:after{content:' · QUALITY CHANCE';font-size:8px;opacity:.75}
